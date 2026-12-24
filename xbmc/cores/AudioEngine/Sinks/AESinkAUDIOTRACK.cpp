@@ -244,6 +244,9 @@ bool CAESinkAUDIOTRACK::VerifySinkConfiguration(int sampleRate,
   int minBufferSize = CJNIAudioTrack::getMinBufferSize(sampleRate, channelMask, encoding);
   bool supported = (minBufferSize > 0);
 
+  // For larkilly - backport
+  return supported;
+#if 0
   // make sure to have enough buffer as minimum might not be enough to open
   if (!isRaw)
     minBufferSize *= 2;
@@ -268,6 +271,7 @@ bool CAESinkAUDIOTRACK::VerifySinkConfiguration(int sampleRate,
   CLog::Log(LOGDEBUG, "VerifySinkConfiguration samplerate: {} mask: {} encoding: {} success: {}",
             sampleRate, channelMask, encoding, supported ? "true" : "false");
   return supported;
+#endif
 }
 
 
